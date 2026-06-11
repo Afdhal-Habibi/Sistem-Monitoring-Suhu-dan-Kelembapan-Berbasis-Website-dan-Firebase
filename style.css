@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+     color: #e65100;
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-family: "Silkscreen", sans-serif;
+}
+
+.header p {
+    color: #eaeaea;
+    opacity: 0.8;
+    margin-top: 5px;
+    font-size: 0.95rem;
+    font-family: "Bungee", sans-serif;
+}
+
+/* Grid Layout */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Base Card Style */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px #e65100;
+}
+
+/* Bagian Ikon di dalam Card */
+.card-icon {
+    background: #f0f4f8;
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-icon span {
+    font-size: 2.5rem;
+}
+
+.card-info {
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 5px;
+    font-family: "Bungee", sans-serif;
+}
+
+/* Tampilan Angka Suhu */
+.suhu-display {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #e65100;
+}
+
+.suhu-display .satuan {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+/* Status Teks */
+.status-teks {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.kelembapan-display {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #e65100;
+}
+
+/* Tombol Kontrol */
+.btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #2a5298;
+    color: white;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background-color: #1e3c72;
+}
+
+/* WARNA DINAMIS & ANIMASI */
+.icon-suhu { 
+    color: #ff5722 !important; 
+}
+
+.icon-kipas { 
+    color: #ff5722 !important; 
+}
+
+.icon-kelembapan {
+    color: #ff5722 !important;
+}
+
+.status-on { 
+    color: #2e7d32; 
+}
+
+.status-off { 
+    color: #c62828; 
+}
+
+/* Animasi Kipas Berputar */
+.spin {
+    animation: rotasi-kipas 2s linear infinite;
+}
+
+@keyframes rotasi-kipas {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

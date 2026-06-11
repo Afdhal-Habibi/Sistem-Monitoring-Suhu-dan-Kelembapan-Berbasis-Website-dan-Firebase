@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header class="header">
+            <h1> Smart Monitoring Dashboard</h1>
+            <p id="jam-digital">Memuat waktu...</p>
+        </header>
+
+        <div class="grid-layout">
+            
+            <div class="card card-suhu">
+                <div class="card-icon">
+                   <span class="material-symbols-outlined icon-suhu">device_thermostat</span>
+                </div>
+                <div class="card-info">
+                    <h3>Suhu Ruangan</h3>
+                    <div class="suhu-display"><span id="suhu-nilai">--</span><span class="satuan">°C</span></div>
+                </div>
+            </div>
+
+            <div class="card card-kontrol">
+                <div class="card-icon">
+                    <span id="ikon-kipas" class="material-symbols-outlined icon-kipas">toys_fan</span>
+                </div>
+                <div class="card-info">
+                    <h3>Kipas Angin</h3>
+                    <p class="status-teks">Status: <strong id="status-kipas">Memuat...</strong></p>
+                    <button id="btn-kipas" class="btn">Ubah Status</button>
+                </div>
+            </div>
+
+            <div class="card card-kelembapan">
+                <div class="card-icon">
+                   <span class="material-symbols-outlined icon-kelembapan">humidity_mid</span>
+                </div>
+                <div class="card-info">
+                    <h3>Kelembapan</h3>
+                    <div class="kelembapan-display"><span id="kelembapan-nilai">--</span><span class="satuan">%</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script>
+        setInterval(() => {
+            const sekarang = new Date();
+            document.getElementById('jam-digital').innerText = sekarang.toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'medium' });
+        }, 1000);
+    </script>
+</body>
+</html>
